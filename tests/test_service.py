@@ -27,7 +27,7 @@ def test_known_questions(question: str, source_id: str, clauses: list[Clause]) -
     assert verify_answer(answer, clauses)
 
 
-@pytest.mark.parametrize("question", ["", "   ", "Korvataanko varkaus?"])
+@pytest.mark.parametrize("question", ["", "   ", "Korvataanko ilkivalta?"])
 def test_unknown_question(question: str, clauses: list[Clause]) -> None:
     assert create_answer(question, clauses) is None
 
@@ -63,3 +63,16 @@ def test_duplicate_source_ids(tmp_path: Path) -> None:
     path.write_text('[{"id":"A","text":"a","aliases":[]},{"id":"A","text":"b","aliases":[]}]', encoding="utf-8")
     with pytest.raises(ValueError, match="Duplicate source IDs"):
         load_clauses(path)
+
+
+@pytest.mark.parametrize("question", [
+    "Korvataanko varkaus?",
+    "Is theft covered?",
+])
+def test_theft_coverage(question: str, clauses: list[Clause]) -> None:
+    answer = create_answer(question, clauses)
+
+    assert answer is not None
+    assert answer.source_id == "THEFT-001"
+    assert answer.text == "Varkaudesta aiheutuva omaisuusvahinko korvataan, jos omaisuus oli lukitussa tilassa."
+    assert verify_answer(answer, clauses)

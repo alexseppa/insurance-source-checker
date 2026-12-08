@@ -1,5 +1,36 @@
+
 [
-  {"id":"WATER-001", "text":"Äkillinen vesivahinko korvataan.", "aliases":["Korvaako vakuutus vesivahingon?", "Is sudden water damage covered?", "Täcks plötsliga vattenskador?"]},
-  {"id":"FIRE-001", "text":"Tulipalon aiheuttama omaisuusvahinko korvataan.", "aliases":["Korvaako vakuutus tulipalon?", "Is fire damage covered?"]},
-  {"id":"WEAR-001", "text":"Tavanomaisesta kulumisesta aiheutuvia vahinkoja ei korvata.", "aliases":["Korvataanko normaali kuluminen?", "Is normal wear covered?"]}
+  {
+    "id": "WATER-001",
+    "text": "Äkillinen vesivahinko korvataan.",
+    "aliases": [
+      "Korvaako vakuutus vesivahingon?",
+      "Is sudden water damage covered?",
+      "Täcks plötsliga vattenskador?"
+    ]
+  },
+  {
+    "id": "FIRE-001",
+    "text": "Tulipalon aiheuttama omaisuusvahinko korvataan.",
+    "aliases": [
+      "Korvaako vakuutus tulipalon?",
+      "Is fire damage covered?"
+    ]
+  },
+  {
+    "id": "WEAR-001",
+    "text": "Tavanomaisesta kulumisesta aiheutuvia vahinkoja ei korvata.",
+    "aliases": [
+      "Korvataanko normaali kuluminen?",
+      "Is normal wear covered?"
+    ]
+  },
+  {
+    "id": "THEFT-001",
+    "text": "Varkaudesta aiheutuva omaisuusvahinko korvataan, jos omaisuus oli lukitussa tilassa.",
+    "aliases": [
+      "Korvataanko varkaus?",
+      "Is theft covered?"
+    ]
+  }
 ]
