@@ -1,44 +1,178 @@
+
 # Insurance Source Checker
 
-A small learning prototype for source-grounded insurance question answering. All clauses are fictional, and this is not insurance advice or an official Riscia project.
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-red)
+![Tests](https://github.com/alexseppa/insurance-source-checker/actions/workflows/tests.yml/badge.svg)
 
-## Goal
+## Live Demo
 
-Return a known clause with its source ID, decline unknown or ambiguous questions, and reject altered or incorrectly cited claims. The current implementation is deterministic and extractive; it does not call an LLM, translate text, or perform semantic search. A few predefined Finnish, English and Swedish questions map to Finnish source text. Exact text verification does not establish real-world correctness or validate paraphrases.
+[Try the application](https://insurance-source-checker-drtmdxwi2oda8h4vzvbr9o.streamlit.app/)
 
-## Setup
+## About the Project
 
-Requires Python 3.10+ and Git (for version control). From the repository root:
+Insurance Source Checker is a Python application for retrieving
+fictional insurance clauses and verifying their sources.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m insurance_checker "Korvaako vakuutus vesivahingon?"
-```
+I developed this project as a learning project and a work sample
+for a junior software developer position. My goal was to improve
+my skills in Python, automated testing, static type checking
+and professional software development workflows.
 
-On Linux/macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
+## Features
 
-## Structure
+- Insurance clause retrieval from JSON data.
+- Support for predefined Finnish, English and Swedish questions.
+- Source identification and exact text verification.
+- Handling of unknown and ambiguous questions.
+- Preservation of insurance coverage restrictions.
+- Browser-based user interface with Streamlit.
+- Command-line interface.
+- Automated unit, regression and user interface tests.
 
-- `data/clauses.json`: synthetic clauses and question aliases
-- `insurance_checker/models.py`: typed data models
-- `insurance_checker/repository.py`: JSON loading
-- `insurance_checker/service.py`: retrieval, answer creation and verification
-- `insurance_checker/__main__.py`: command-line interface
-- `tests/test_service.py`: regression and unit tests
-- `.github/workflows/tests.yml`: CI on pushes and pull requests
+## Technologies
 
-## Regression cases
+- Python
+- Python Type Hints
+- Pytest
+- Mypy (strict mode)
+- Streamlit
+- JSON
+- Git and GitHub
+- GitHub Actions
+- Streamlit Community Cloud
 
-Tests cover known questions across supported languages, whitespace and capitalization, unknown or ambiguous questions, preservation of an exclusion, altered text, incorrect and missing citations, and duplicate source IDs.
+## Project Structure
 
-## Suggested next change
+    insurance-source-checker/
+    ├── .github/workflows/
+    │   └── tests.yml
+    ├── data/
+    │   └── clauses.json
+    ├── insurance_checker/
+    │   ├── __init__.py
+    │   ├── __main__.py
+    │   ├── models.py
+    │   ├── repository.py
+    │   └── service.py
+    ├── tests/
+    │   ├── test_service.py
+    │   └── test_app.py
+    ├── app.py
+    ├── mypy.ini
+    ├── requirements.txt
+    ├── requirements-dev.txt
+    └── README.md
 
-Create a Git branch, add a fictional theft clause and write a failing test for the new question first. Implement the change, run the tests and open a small pull request. Inspect the diff and the CI result before merging.
+## Architecture
 
-A future version could integrate an LLM as a separate module, evaluate citation relevance to the question, add semantic retrieval, and test paraphrases. Exact quotation alone cannot guarantee an answer is relevant or complete.
+    User question
+         |
+    Streamlit UI / CLI
+         |
+    Insurance clause retrieval
+         |
+    JSON source data
+         |
+    Answer and source verification
+         |
+    Result
 
-## AI assistance
+The user interface, data models, data loading and business
+logic are separated into their own modules.
 
-The initial scaffold was generated with ChatGPT. Review, adapt and test it yourself before presenting it as a work sample. Document your own contributions here as you make them.
+## Testing and Code Quality
+
+The project contains 24 automated tests:
+
+- 17 tests for application logic and source verification.
+- 7 automated Streamlit UI tests.
+
+The tests cover:
+
+- Correct insurance clause retrieval.
+- Supported question languages.
+- Unknown and ambiguous questions.
+- Incorrect source IDs.
+- Modified answer content.
+- Missing coverage restrictions.
+- Duplicate source IDs.
+- Empty user input.
+- User interface responses.
+
+All 24 tests passed locally.
+Strict mypy checking passed with no issues in 8 source files.
+
+GitHub Actions runs automated tests and static type checking
+on pushes and pull requests.
+
+## Run Locally
+
+Clone the repository:
+
+    git clone https://github.com/alexseppa/insurance-source-checker.git
+    cd insurance-source-checker
+
+Create a virtual environment:
+
+    python -m venv .venv
+
+Activate it on Windows:
+
+    .venv\Scripts\activate
+
+On Linux or macOS:
+
+    source .venv/bin/activate
+
+Install dependencies:
+
+    python -m pip install -r requirements-dev.txt
+
+Start the application:
+
+    python -m streamlit run app.py
+
+Run automated tests:
+
+    python -m pytest -v
+
+Run strict type checking:
+
+    python -m mypy --strict insurance_checker tests app.py
+
+## Development Workflow
+
+The project was developed using Git feature branches,
+commits, pull requests and automated checks.
+
+Development steps included:
+
+1. Initial Python application.
+2. Theft coverage and regression tests.
+3. Strict static type checking with mypy.
+4. Streamlit user interface.
+5. Automated user interface testing.
+6. Cloud deployment.
+
+## AI Assistance
+
+ChatGPT was used to generate the initial project scaffold
+and to assist with development and learning.
+
+I worked with the project locally, implemented changes
+with AI assistance, ran automated tests and type checking,
+managed feature branches and pull requests, and deployed
+the application.
+
+## Limitations
+
+- All insurance data is fictional.
+- Retrieval is based on predefined question aliases.
+- The application does not use a large language model.
+- The application does not translate answers.
+- Source verification is based on exact text matching.
+- The application does not provide real insurance advice.
+
+This is an independent learning project and is not
+affiliated with any insurance company or employer.
